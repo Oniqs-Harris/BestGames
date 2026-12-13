@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптивность для телефонов -->
+    <title>BestGames — светлая тема</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Фон страницы для светлой темы -->
+    <style>
+      body {
+        background-color: #f5f7fb;
+      }
+    </style>
+</head>
+
+<body>
+
+  <!-- 1. ШАПКА С МЕНЮ -->
+  <!-- bg-white вместо bg-dark: шапка светлая -->
+  <header>
+    <!-- sticky-top — шапка остаётся вверху при прокрутке -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm">
+      <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index_light.html">
+          <!-- Логотип в виде SVG: квадрат и три точки, рисуется без файла-картинки -->
+          <img class="logo" src="img/logo game.png" alt="logo">
+          <span class="fw-bold">BestGames</span>
+        </a>
+
+        <!-- Кнопка-бургер: показывается только на телефонах и планшетах -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#search">Поиск</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog_light.html">Каталог игр</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile_light.html">Личный кабинет</a></li>
+            <li class="nav-item"><a class="btn btn-primary btn-sm" href="login_light.html">Войти</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 2. СЛАЙДЕР С НОВИНКАМИ -->
+    <!-- carousel — готовый слайдер Bootstrap. Он сам переключает слайды -->
+    <section class="container mt-4">
+      <h2 class="mb-3">Новинки</h2>
+
+      <div id="newsSlider" class="carousel slide" data-bs-ride="carousel">
+
+        <!-- Точки внизу: показывают, какой слайд сейчас открыт -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#newsSlider" data-bs-slide-to="0" class="active" aria-label="Слайд 1"></button>
+          <button type="button" data-bs-target="#newsSlider" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+          <button type="button" data-bs-target="#newsSlider" data-bs-slide-to="2" aria-label="Слайд 3"></button>
+        </div>
+
+        <!-- Сами слайды. У первого должен стоять класс active, иначе слайдер не покажет картинку -->
+        <div class="carousel-inner rounded-4 overflow-hidden">
+
+          <div class="carousel-item active">
+            <img src="img/Clone Drone in the Danger Zone.png" class="d-block w-100 slide-img" alt="Игра 1">
+            <!-- Подпись поверх картинки видна только на экранах от md и шире -->
+            <div class="carousel-caption d-none d-md-block">
+              <p class="mb-2">Цена: 1 990 ₽</p>
+              <a href="catalog_light.html" class="btn btn-primary">Подробнее</a>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="img/Mistfall Hunter.jpg" class="d-block w-100 slide-img" alt="Игра 2">
+            <div class="carousel-caption d-none d-md-block">
+              <p class="mb-2">Цена: 2 490 ₽</p>
+              <a href="catalog_light.html" class="btn btn-primary">Подробнее</a>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="img/Clone Drone in the Hyperdome.png" class="d-block w-100 slide-img" alt="Игра 3">
+            <div class="carousel-caption d-none d-md-block">
+              <p class="mb-2">Цена: 990 ₽</p>
+              <a href="catalog_light.html" class="btn btn-primary">Подробнее</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Стрелки влево и вправо -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#newsSlider" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Назад</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#newsSlider" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Вперёд</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. ПОИСК ПО ЖАНРАМ -->
+    <section id="search" class="container mt-5">
+      <h2 class="mb-3">Поиск по жанрам</h2>
+
+      <!-- GET-форма: при отправке открывает catalog.html и передаёт жанр в адресе -->
+      <form class="row g-2" action="catalog.html" method="get">
+        <div class="col-12 col-md-9">
+          <!-- list="genres" связывает поле с подсказками из datalist ниже -->
+          <input type="text" class="form-control form-control-lg" name="genre"
+                 list="genres" placeholder="Введите жанр, например: Action" required>
+          <datalist id="genres">
+            <option value="Action">
+            <option value="RPG">
+            <option value="Стратегия">
+            <option value="Шутер">
+            <option value="Гонки">
+          </datalist>
+        </div>
+        <div class="col-12 col-md-3">
+          <button type="submit" class="btn btn-primary btn-lg w-100">Найти</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. ПРЕИМУЩЕСТВА -->
+    <!-- col-6 col-md-3: на телефоне 2 блока в ряд, на десктопе 4 -->
+    <section class="container mt-5">
+      <h2 class="mb-4 text-center">Почему выбирают нас</h2>
+
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3">
+          <img src="img/Лучшая цена.png" alt="Цены" class="mb-3" width="80" height="80">
+          <h5>Привлекательные цены</h5>
+        </div>
+        <div class="col-6 col-md-3">
+          <img src="img/Акции.png" alt="Акции" class="mb-3" width="80" height="80">
+          <h5>Ежемесячные акции</h5>
+        </div>
+        <div class="col-6 col-md-3">
+          <img src="img/Круглосуточная поддержка.png" alt="Поддержка" class="mb-3" width="80" height="80">
+          <h5>Круглосуточная поддержка</h5>
+        </div>
+        <div class="col-6 col-md-3">
+          <img src="img/Быстрая покупка.png" alt="Быстрая покупка" class="mb-3" width="80" height="80">
+          <h5>Быстрая покупка</h5>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ПОПУЛЯРНЫЕ ИГРЫ -->
+    <!-- Каждая карточка одинаковая: поменяйте картинку, название, жанр, разработчика, звёзды и цену -->
+    <!-- col-12 col-sm-6 col-lg-4 col-xl: адаптивная сетка (1, 2, 3 или 5 карточек в ряд) -->
+    <section class="container mt-5">
+      <h2 class="mb-4">Популярные игры</h2>
+
+      <div class="row g-4">
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl">
+          <div class="card h-100 bg-white shadow-sm">
+            <img src="img/Dice Hoarder.jpg" class="img-fluid rounded-top" style="height: 180px;" alt="Dice Hoarder">
+            <div class="card-body">
+              <h5 class="card-title">Dice Hoarder</h5>
+              <p class="mb-1 text-secondary">Жанр: Action</p>
+              <p class="mb-1 text-secondary">Разработчик: Studio One</p>
+              <p class="mb-1 text-warning">★★★★☆</p>
+              <p class="fw-bold">1 990 ₽</p>
+            </div>
+            <div class="card-footer bg-white border-0">
+              <a href="catalog_light.html" class="btn btn-outline-primary w-100">В каталог</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl">
+          <div class="card h-100 bg-white shadow-sm">
+            <img src="img/Effulgence RPG.png" class="img-fluid rounded-top" style="height: 180px;" alt="Effulgence RPG">
+            <div class="card-body">
+              <h5 class="card-title">Effulgence RPG</h5>
+              <p class="mb-1 text-secondary">Жанр: RPG</p>
+              <p class="mb-1 text-secondary">Разработчик: Studio Two</p>
+              <p class="mb-1 text-warning">★★★★★</p>
+              <p class="fw-bold">2 490 ₽</p>
+            </div>
+            <div class="card-footer bg-white border-0">
+              <a href="catalog_light.html" class="btn btn-outline-primary w-100">В каталог</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl">
+          <div class="card h-100 bg-white shadow-sm">
+            <img src="img/WARNO.jpg" class="img-fluid rounded-top" style="height: 180px;" alt="WARNO">
+            <div class="card-body">
+              <h5 class="card-title">WARNO</h5>
+              <p class="mb-1 text-secondary">Жанр: Стратегия</p>
+              <p class="mb-1 text-secondary">Разработчик: Studio Three</p>
+              <p class="mb-1 text-warning">★★★☆☆</p>
+              <p class="fw-bold">990 ₽</p>
+            </div>
+            <div class="card-footer bg-white border-0">
+              <a href="catalog_light.html" class="btn btn-outline-primary w-100">В каталог</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl">
+          <div class="card h-100 bg-white shadow-sm">
+            <img src="img/Я ковбой Вестерн Шутер.jpg" class="img-fluid rounded-top" style="height: 180px;" alt="Я ковбой Вестерн Шутер">
+            <div class="card-body">
+              <h5 class="card-title">Я ковбой Вестерн Шутер</h5>
+              <p class="mb-1 text-secondary">Жанр: Шутер</p>
+              <p class="mb-1 text-secondary">Разработчик: Studio Four</p>
+              <p class="mb-1 text-warning">★★★★☆</p>
+              <p class="fw-bold">1 490 ₽</p>
+            </div>
+            <div class="card-footer bg-white border-0">
+              <a href="catalog_light.html" class="btn btn-outline-primary w-100">В каталог</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl">
+          <div class="card h-100 bg-white shadow-sm">
+            <img src="img/Hovercars 3077 Подземные гонки.jpg" class="img-fluid rounded-top" style="height: 180px;" alt="Hovercars 3077 Подземные гонки">
+            <div class="card-body">
+              <h5 class="card-title">Hovercars 3077 Подземные гонки</h5>
+              <p class="mb-1 text-secondary">Жанр: Гонки</p>
+              <p class="mb-1 text-secondary">Разработчик: Studio Five</p>
+              <p class="mb-1 text-warning">★★★☆☆</p>
+              <p class="fw-bold">1 290 ₽</p>
+            </div>
+            <div class="card-footer bg-white border-0">
+              <a href="catalog_light.html" class="btn btn-outline-primary w-100">В каталог</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. ПАРТНЁРЫ -->
+    <!-- img-fluid: картинка не выходит за пределы своей колонки -->
+    <section class="container mt-5">
+      <h2 class="mb-4 text-center">Наши партнёры</h2>
+      <div class="row justify-content-center align-items-center g-4 text-center">
+        <div class="col-4 col-md-2"><img src="img/nvidia.png" alt="Партнёр 1" class="img-fluid"></div>
+        <div class="col-4 col-md-2"><img src="img/AMD-Logo-Official.jpg" alt="Партнёр 2" class="img-fluid"></div>
+        <div class="col-4 col-md-2"><img src="img/Intel_logo_(2006-2020).svg.webp" alt="Партнёр 3" class="img-fluid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. ПОДВАЛ -->
+  <footer class="bg-white border-top mt-5 py-4">
+    <div class="container">
+      <div class="row gy-3">
+
+        <div class="col-12 col-md-4">
+          <h5>Контакты</h5>
+          <p class="mb-1">Телефон: <a href="tel:88009995599">8-800-999-55-99</a></p>
+          <p class="mb-0">E-mail: <a href="mailto:best@games.ru">best@games.ru</a></p>
+        </div>
+
+        <div class="col-12 col-md-8">
+          <div class="row">
+            <div class="col-6 col-sm-3">
+              <h6>Навигация</h6>
+              <ul class="list-unstyled">
+                <li><a href="index_light.html" class="link-secondary">Главная</a></li>
+                <li><a href="register.html" class="link-secondary">Регистрация</a></li>
+                <li><a href="login.html" class="link-secondary">Авторизация</a></li>
+                <li><a href="profile.html" class="link-secondary">Личный кабинет</a></li>
+              </ul>
+            </div>
+            <div class="col-6 col-sm-3">
+              <h6>Компания</h6>
+              <!-- href="#" — заглушки, позже впишите реальные адреса -->
+              <ul class="list-unstyled">
+                <li><a href="#" class="link-secondary">Клиентам</a></li>
+                <li><a href="#" class="link-secondary">Партнёрам</a></li>
+                <li><a href="#" class="link-secondary">О нас</a></li>
+                <li><a href="#" class="link-secondary">Контакты</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="text-secondary small mt-4 mb-0">© 2026 BestGames</p>
+    </div>
+  </footer>
+
+  <!-- JS Bootstrap: нужен для бургер-меню и слайдера -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
